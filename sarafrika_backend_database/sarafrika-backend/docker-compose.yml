@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sarafrika-postgres
+    environment:
+      POSTGRES_DB: sarafrika
+      POSTGRES_USER: sarafrika
+      POSTGRES_PASSWORD: sarafrika_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - sarafrika_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sarafrika -d sarafrika"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  sarafrika_pgdata:
